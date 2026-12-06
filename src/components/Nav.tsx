@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { profile } from "@/data/content";
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
 
@@ -18,6 +19,8 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
 
   // Read the theme the inline script already applied.
   useEffect(() => {
@@ -29,27 +32,53 @@ export default function Nav() {
     const sections = links
       .map((l) => document.getElementById(l.id))
       .filter((el): el is HTMLElement => el !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    sections.forEach((s) => observer.observe(s));
-
-    const onScroll = () => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       setScrolled(window.scrollY > 8);
-      if (window.scrollY < 200) setActive("");
+      const mid = window.innerHeight * 0.45;
+      const current = sections.find((s) => {
+        const r = s.getBoundingClientRect();
+        return r.top <= mid && r.bottom > mid;
+      });
+      setActive(current?.id ?? "");
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      observer.disconnect();
+      cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
+
+  // Slide the highlight pill under the active link (desktop layout).
+  const placePill = useCallback(() => {
+    const pill = pillRef.current;
+    const list = listRef.current;
+    if (!pill || !list) return;
+    const link = active ? list.querySelector<HTMLElement>(`a[href="#${active}"]`) : null;
+    if (!link) {
+      pill.style.opacity = "0";
+      return;
+    }
+    const linkBox = link.getBoundingClientRect();
+    const wrapBox = (pill.offsetParent ?? list).getBoundingClientRect();
+    pill.style.opacity = "1";
+    pill.style.width = `${linkBox.width}px`;
+    pill.style.transform = `translateX(${linkBox.left - wrapBox.left}px)`;
+  }, [active]);
+
+  useLayoutEffect(() => {
+    placePill();
+    window.addEventListener("resize", placePill);
+    document.fonts?.ready.then(placePill);
+    return () => window.removeEventListener("resize", placePill);
+  }, [placePill]);
 
   // Close the mobile menu with Escape or when the viewport grows past the breakpoint.
   useEffect(() => {
@@ -65,13 +94,37 @@ export default function Nav() {
     };
   }, [open]);
 
-  const toggleTheme = () => {
+  // Theme switch spreads out as a circle from the button where the browser supports View Transitions.
+  const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {}
-    setTheme(next);
+    const root = document.documentElement;
+    const apply = () => {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {}
+      setTheme(next);
+    };
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || typeof document.startViewTransition !== "function") {
+      apply();
+      return;
+    }
+
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const transition = document.startViewTransition(() => flushSync(apply));
+    transition.ready
+      .then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 650, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      })
+      .catch(() => {});
   };
 
   return (
@@ -84,29 +137,34 @@ export default function Nav() {
           <span className="brand-name">{profile.name}</span>
         </a>
 
-        <ul id="nav-menu" className={`nav-links${open ? " is-open" : ""}`}>
-          {links.map((l) => (
-            <li key={l.id}>
-              <a
-                href={`#${l.id}`}
-                aria-current={active === l.id ? "location" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="nav-links-wrap">
+          <ul id="nav-menu" ref={listRef} className={`nav-links${open ? " is-open" : ""}`}>
+            {links.map((l) => (
+              <li key={l.id}>
+                <a
+                  href={`#${l.id}`}
+                  aria-current={active === l.id ? "location" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <span ref={pillRef} className="nav-pill" aria-hidden="true" />
+        </div>
 
         <div className="nav-actions">
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn theme-btn"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             title="Toggle theme"
           >
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+            <span className="theme-icon" key={theme ?? "none"}>
+              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+            </span>
           </button>
           <button
             type="button"

@@ -1,6 +1,16 @@
 import Nav from "@/components/Nav";
-import Reveal from "@/components/Reveal";
-import { Hero, About, Skills, Projects, Experience, Education, Contact, Footer } from "@/components/Sections";
+import Effects from "@/components/Effects";
+import {
+  Hero,
+  TechMarquee,
+  About,
+  Skills,
+  Projects,
+  Experience,
+  Education,
+  Contact,
+  Footer,
+} from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -11,6 +21,7 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <TechMarquee />
         <About />
         <Skills />
         <Projects />
@@ -19,7 +30,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <Reveal />
+      <Effects />
     </>
   );
 }

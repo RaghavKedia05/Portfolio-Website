@@ -39,6 +39,8 @@ export const profile = {
   name: "Raghav Kedia",
   initials: "RK",
   headline: "Backend & data engineer",
+  /** Phrases the hero cycles through with a typing effect. The first should match your headline. */
+  roles: ["Backend & data engineer", "API & systems builder", "Data pipeline engineer", "Concurrency-safe by default"],
   valueStatement: "I build systems that stay correct under real traffic.",
   location: "India",
   status: "Open to SWE, backend & data engineering roles",

@@ -30,7 +30,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form className="contact-form card" onSubmit={onSubmit} noValidate>
+    <form className="contact-form card glow-card" data-spotlight onSubmit={onSubmit} noValidate>
       <div className="field">
         <label htmlFor="cf-name">Name</label>
         <input id="cf-name" name="name" type="text" autoComplete="name" required maxLength={100} />
@@ -43,7 +43,7 @@ export default function ContactForm() {
         <label htmlFor="cf-message">Message</label>
         <textarea id="cf-message" name="message" rows={5} required maxLength={2000} />
       </div>
-      <button type="submit" className="btn btn-primary">
+      <button type="submit" className="btn btn-primary" data-magnetic>
         Send message
       </button>
       <p className="form-status" role="status" aria-live="polite">
