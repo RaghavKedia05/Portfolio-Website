@@ -28,8 +28,12 @@ export type Job = {
 };
 
 export const site = {
-  /** Public URL of the deployed site, used for SEO and social previews. */
-  url: "https://raghavkedia05.github.io",
+  /**
+   * Public URL of the deployed site, used for SEO and social previews.
+   * The base path is added automatically on GitHub Pages project sites
+   * (e.g. https://raghavkedia05.github.io/Portfolio-Website).
+   */
+  url: `https://raghavkedia05.github.io${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}`,
   title: "Raghav Kedia | Backend & Data Engineer",
   description:
     "Raghav Kedia is a backend and data engineer and Data Science & Engineering student at MIT Manipal who builds systems that stay correct under real traffic.",
