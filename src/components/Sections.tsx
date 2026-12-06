@@ -10,6 +10,7 @@ import {
   skills,
   socials,
 } from "@/data/content";
+import type { Tech } from "@/data/content";
 import ContactForm from "./ContactForm";
 import Typewriter from "./Typewriter";
 import { ArrowIcon, ExternalIcon, GitHubIcon, SocialIcon, SparkIcon } from "./Icons";
@@ -51,6 +52,23 @@ function SocialLinks({ magnetic = false }: { magnetic?: boolean }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** A tech logo from /public/logos. Dark logos get lightened in dark mode via CSS. */
+function TechLogo({ t, size, decorative = false }: { t: Tech; size: number; decorative?: boolean }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={asset(t.logo)}
+      alt={decorative ? "" : t.name}
+      title={t.name}
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      className={`tech-logo${t.dark ? " tech-logo-dark" : ""}`}
+    />
   );
 }
 
@@ -169,8 +187,10 @@ export function TechMarquee() {
         <div key={r} className={`marquee${r ? " marquee-reverse" : ""}`}>
           {[0, 1].map((copy) => (
             <ul key={copy} className="marquee-track" aria-hidden={copy === 1 || undefined}>
-              {row.map((item) => (
-                <li key={item}>{item}</li>
+              {row.map((t) => (
+                <li key={t.name}>
+                  <TechLogo t={t} size={44} decorative={copy === 1} />
+                </li>
               ))}
             </ul>
           ))}
@@ -206,8 +226,8 @@ export function About() {
             </div>
           </div>
           <div className="about-copy">
-            <h2 id="about-title" className="section-title" data-reveal="blur">
-              Correct first, <span className="gradient-text">then fast.</span>
+            <h2 id="about-title" className="visually-hidden">
+              About me
             </h2>
             {profile.bio.map((p, i) => (
               <p key={p.slice(0, 24)} data-reveal style={vars({ "--d": `${100 + i * 100}ms` })}>
@@ -242,10 +262,10 @@ export function Skills() {
             <div key={group.category} data-reveal style={stagger(i)}>
               <div className="skill-group card glow-card" data-spotlight>
                 <h3>{group.category}</h3>
-                <ul className="tags">
-                  {group.items.map((item) => (
-                    <li key={item} className="tag">
-                      {item}
+                <ul className="logo-grid">
+                  {group.items.map((t) => (
+                    <li key={t.name} className="logo-chip" data-name={t.name}>
+                      <TechLogo t={t} size={34} />
                     </li>
                   ))}
                 </ul>

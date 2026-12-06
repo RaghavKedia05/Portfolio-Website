@@ -57,16 +57,16 @@ export const profile = {
     { label: "Education", value: "B.Tech DSE, MIT Manipal '27" },
     { label: "Internships", value: "2 (software + data analytics)" },
     { label: "Focus", value: "Backends, APIs, data pipelines" },
-    { label: "Leadership", value: "PRO Head, 200+ member AI/DS club" },
+    { label: "Leadership", value: "PRO Head, The Data Alchemists" },
   ],
 };
 
-/** The headline numbers shown in the hero card. */
+/** The "At a glance" numbers in the hero card: facts about you. Digits count up on load. */
 export const highlights = [
-  { value: "1,000+", label: "students on my fest payment wallet" },
-  { value: "500+/hr", label: "peak payments, zero double-spending" },
-  { value: "63%", label: "faster Flask app (1.6s to 0.6s)" },
-  { value: "3–6 hrs", label: "of daily reporting automated at Avaada" },
+  { value: "'27", label: "B.Tech Data Science & Engineering, MIT Manipal" },
+  { value: "2", label: "internships: software development + data analytics" },
+  { value: "7", label: "programming languages, from Python to C++" },
+  { value: "200+", label: "member club I lead PR for, The Data Alchemists" },
 ];
 
 export const socials: Link[] = [
@@ -75,13 +75,71 @@ export const socials: Link[] = [
   { label: "Email", href: "mailto:raghavkedia2205@gmail.com" },
 ];
 
-export const skills: { category: string; items: string[] }[] = [
-  { category: "Languages", items: ["Python", "SQL", "Java", "C++", "JavaScript", "TypeScript", "PHP"] },
-  { category: "Backend", items: ["Django REST Framework", "Flask", "FastAPI", "Node.js / Express", "CodeIgniter 4"] },
-  { category: "Frontend", items: ["React", "Next.js"] },
-  { category: "Data & ML", items: ["Spark", "HDFS", "Pandas", "NumPy", "TensorFlow", "Power BI"] },
-  { category: "Databases", items: ["PostgreSQL", "MySQL", "SQL Server", "Redis"] },
-  { category: "DevOps & Cloud", items: ["Docker", "GitHub Actions", "AWS", "Git", "Linux"] },
+export type Tech = {
+  name: string;
+  /** File in /public/logos (most come from the MIT-licensed Devicon set). */
+  logo: string;
+  /** Set for black or very dark logos so they're lightened in dark mode. */
+  dark?: boolean;
+};
+
+const tech = (name: string, logo: string, dark = false): Tech => ({ name, logo: `/logos/${logo}.svg`, dark });
+
+export const skills: { category: string; items: Tech[] }[] = [
+  {
+    category: "Languages",
+    items: [
+      tech("Python", "python"),
+      tech("SQL", "sql"),
+      tech("Java", "java"),
+      tech("C++", "cplusplus"),
+      tech("JavaScript", "javascript"),
+      tech("TypeScript", "typescript"),
+      tech("PHP", "php"),
+    ],
+  },
+  {
+    category: "Backend",
+    items: [
+      tech("Django REST Framework", "django", true),
+      tech("Flask", "flask", true),
+      tech("FastAPI", "fastapi"),
+      tech("Node.js", "nodejs"),
+      tech("Express", "express", true),
+      tech("CodeIgniter 4", "codeigniter"),
+    ],
+  },
+  { category: "Frontend", items: [tech("React", "react"), tech("Next.js", "nextjs", true)] },
+  {
+    category: "Data & ML",
+    items: [
+      tech("Apache Spark", "apachespark"),
+      tech("HDFS (Hadoop)", "hadoop"),
+      tech("Pandas", "pandas", true),
+      tech("NumPy", "numpy"),
+      tech("TensorFlow", "tensorflow"),
+      tech("Power BI", "powerbi"),
+    ],
+  },
+  {
+    category: "Databases",
+    items: [
+      tech("PostgreSQL", "postgresql"),
+      tech("MySQL", "mysql", true),
+      tech("SQL Server", "microsoftsqlserver"),
+      tech("Redis", "redis"),
+    ],
+  },
+  {
+    category: "DevOps & Cloud",
+    items: [
+      tech("Docker", "docker"),
+      tech("GitHub Actions", "githubactions"),
+      tech("AWS", "amazonwebservices", true),
+      tech("Git", "git"),
+      tech("Linux", "linux", true),
+    ],
+  },
 ];
 
 export const projects: Project[] = [
@@ -175,7 +233,7 @@ export const education = [
 export const leadership = [
   {
     title: "PRO Head",
-    org: "AI/DS club, MIT Manipal",
+    org: "The Data Alchemists",
     detail: "Lead outreach and public relations for a 200+ member AI and data science club.",
   },
 ];

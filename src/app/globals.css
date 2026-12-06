@@ -1398,16 +1398,16 @@ body::after {
 
 /* ── Tech marquee band ── */
 .marquee-band {
-  padding: 1.75rem 0;
+  padding: 2rem 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--surface-alt);
   display: grid;
-  gap: 0.9rem;
+  gap: 1.75rem;
   overflow: hidden;
 }
 .marquee {
-  --gap: 2.5rem;
+  --gap: clamp(2.25rem, 5vw, 4rem);
   display: flex;
   gap: var(--gap);
   overflow: hidden;
@@ -1432,24 +1432,16 @@ body::after {
 .marquee-track li {
   display: inline-flex;
   align-items: center;
-  gap: var(--gap);
-  white-space: nowrap;
-  font-family: var(--font-heading), sans-serif;
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  font-weight: 600;
-  color: var(--muted);
-  transition: color 0.2s ease;
+  flex-shrink: 0;
 }
-.marquee-track li:hover {
-  color: var(--primary);
+.marquee-track .tech-logo {
+  width: clamp(38px, 4.6vw, 54px);
+  height: clamp(38px, 4.6vw, 54px);
+  object-fit: contain;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.marquee-track li::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: var(--accent);
-  transform: rotate(45deg);
+.marquee-track li:hover .tech-logo {
+  transform: scale(1.18);
 }
 @keyframes marquee {
   to {
@@ -1650,4 +1642,62 @@ body::after {
   .marquee-track[aria-hidden] {
     display: none;
   }
+}
+
+/* ── Tech logos ── */
+.tech-logo {
+  display: block;
+  object-fit: contain;
+}
+[data-theme="dark"] .tech-logo-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(1.1);
+}
+
+.logo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.logo-chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s ease, background-color 0.25s ease;
+}
+.logo-chip .tech-logo {
+  width: 34px;
+  height: 34px;
+}
+.logo-chip:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  background: var(--surface);
+}
+/* Name tooltip */
+.logo-chip::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 5;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.logo-chip:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
