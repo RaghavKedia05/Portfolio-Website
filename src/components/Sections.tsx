@@ -1,4 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
+import Link from "next/link";
 import {
   caseStudies,
   certifications,
@@ -12,6 +13,7 @@ import {
   socials,
 } from "@/data/content";
 import type { CaseStudy, Tech } from "@/data/content";
+import { formatDate, readingTime, sortedPosts } from "@/data/posts";
 import CopyEmail from "./CopyEmail";
 import { ArrowIcon, DownloadIcon, ExternalIcon, GitHubIcon, SocialIcon, SparkIcon } from "./Icons";
 
@@ -252,10 +254,15 @@ export function Skills() {
   );
 }
 
-function ProjectLinks({ p }: { p: { title: string; live?: string; github?: string } }) {
-  if (!p.live && !p.github) return null;
+function ProjectLinks({ p }: { p: { title: string; live?: string; github?: string; writeup?: string } }) {
+  if (!p.live && !p.github && !p.writeup) return null;
   return (
     <div className="project-links">
+      {p.writeup && (
+        <Link href={`/writing/${p.writeup}/`}>
+          <ArrowIcon /> Read the write-up<span className="visually-hidden"> about {p.title}</span>
+        </Link>
+      )}
       {p.live && (
         <a href={p.live} target="_blank" rel="noopener noreferrer">
           <ExternalIcon /> Live demo<span className="visually-hidden"> of {p.title}</span>
@@ -398,11 +405,43 @@ export function Projects() {
   );
 }
 
+export function Writing() {
+  if (sortedPosts.length === 0) return null;
+  return (
+    <section id="writing" className="section section-alt" aria-labelledby="writing-title">
+      <div className="container">
+        <SectionHeading index="04" title="Writing" />
+        <h2 id="writing-title" className="section-title" data-reveal>
+          Notes from building things
+        </h2>
+        <ul className="post-list">
+          {sortedPosts.map((post, i) => (
+            <li key={post.slug} data-reveal style={stagger(i, 90, 2)}>
+              <Link href={`/writing/${post.slug}/`} className="post-card card">
+                <p className="post-meta">
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  <span aria-hidden="true">·</span>
+                  {readingTime(post)} min read
+                </p>
+                <h3>{post.title}</h3>
+                <p className="post-card-summary">{post.summary}</p>
+                <span className="post-card-cta">
+                  Read <ArrowIcon />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function Experience() {
   return (
-    <section id="experience" className="section section-alt" aria-labelledby="experience-title">
+    <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="container narrow">
-        <SectionHeading index="04" title="Experience" />
+        <SectionHeading index="05" title="Experience" />
         <h2 id="experience-title" className="section-title" data-reveal>
           Where I&apos;ve worked
         </h2>
@@ -435,9 +474,9 @@ export function Education() {
     ...leadership.map((l) => ({ kind: "Leadership", key: l.title, dates: "", ...l })),
   ];
   return (
-    <section id="education" className="section" aria-labelledby="education-title">
+    <section id="education" className="section section-alt" aria-labelledby="education-title">
       <div className="container">
-        <SectionHeading index="05" title="Education" />
+        <SectionHeading index="06" title="Education" />
         <h2 id="education-title" className="section-title" data-reveal>
           Education &amp; leadership
         </h2>
@@ -485,9 +524,9 @@ export function Education() {
 export function Contact() {
   const links = socials.filter((s) => s.label !== "Email");
   return (
-    <section id="contact" className="section section-alt" aria-labelledby="contact-title">
+    <section id="contact" className="section" aria-labelledby="contact-title">
       <div className="container narrow">
-        <SectionHeading index="06" title="Contact" />
+        <SectionHeading index="07" title="Contact" />
         <h2 id="contact-title" className="section-title" data-reveal>
           Let&apos;s build something reliable.
         </h2>

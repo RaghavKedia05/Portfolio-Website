@@ -20,7 +20,7 @@ npm run preview    # serves ./out at http://localhost:3000
 
 ## Update the content
 
-**Everything you'd want to change is in [`src/data/content.ts`](src/data/content.ts).** That includes your name, bio, hero stats, skills, projects, experience, education, certifications and social links. Save the file and the page updates.
+**Everything you'd want to change is in [`src/data/content.ts`](src/data/content.ts).** That includes your name, bio, hero stats, skills, projects, experience, education, certifications and social links. Blog posts live in [`src/data/posts.ts`](src/data/posts.ts). Save a file and the page updates.
 
 | To… | Do this |
 |---|---|
@@ -29,7 +29,9 @@ npm run preview    # serves ./out at http://localhost:3000
 | Add a flagship project | Add an object to `caseStudies` with a screenshot in `public/projects/` (`image`) or a step-by-step `flow` |
 | Add a smaller project | Add an object to `moreProjects`; `live` and `github` are optional |
 | Add certifications | Fill the `certifications` array; the block appears automatically |
-| Change the site URL for SEO | Edit `site.url` |
+| Write a post | Add an object to `posts` in `src/data/posts.ts`; its page and home-page card are generated |
+| Link a project to a post | Set `writeup` on the case study to the post's `slug` |
+| Use your own domain | Set `customDomain` in `content.ts` (see [Custom domain](#custom-domain)) |
 | Change the social preview image | Replace `public/og.png` (1200 × 630) |
 | Change colors | Edit the variables at the top of [`src/app/globals.css`](src/app/globals.css) (`:root` for light, `[data-theme="dark"]` for dark) |
 
@@ -38,19 +40,28 @@ npm run preview    # serves ./out at http://localhost:3000
 ```
 src/
   app/
-    layout.tsx            # <head>, fonts, SEO metadata, theme script
-    page.tsx              # section order
-    globals.css           # design tokens + all styles
-    icon.svg              # favicon
-    opengraph-image.tsx   # social preview image, generated at build time
+    layout.tsx              # <head>, fonts, SEO metadata, theme script
+    page.tsx                # section order + structured data about you
+    writing/[slug]/page.tsx # one static page per post
+    sitemap.ts, robots.ts   # generated at build time
+    globals.css             # design tokens (type scale, colours) + all styles
+    icon.svg                # favicon
   components/
-    Sections.tsx          # Hero, About, Skills, Projects, Experience, Education, Contact, Footer
-    Nav.tsx               # sticky nav, active-section highlight, mobile menu, theme toggle
-    ContactForm.tsx       # front-end form that opens the visitor's email app
-    Reveal.tsx            # fade-in on scroll
-    Icons.tsx             # inline SVG icons
+    Sections.tsx            # Hero, About, Skills, Projects, Writing, Experience, Education, Contact, Footer
+    Nav.tsx                 # sticky nav, active-section highlight, mobile menu
+    ThemeToggle.tsx         # light/dark switch
+    CopyEmail.tsx           # copy-email button in Contact
+    PostBody.tsx            # renders a post's blocks
+    diagrams/               # architecture diagrams used in posts
+    Effects.tsx             # fade-in on scroll, count-up, progress bar, back-to-top
+    Icons.tsx               # inline SVG icons
   data/
-    content.ts            # ← all your content
+    content.ts              # ← all your content
+    posts.ts                # ← your posts
+public/
+  logos/                    # tech logos (Devicon, MIT)
+  projects/                 # project screenshots
+  og.png                    # social preview image
 .github/workflows/deploy.yml   # GitHub Pages deployment
 ```
 
@@ -71,6 +82,13 @@ src/
 ### Option C: Netlify
 Build command `npm run build`, publish directory `out`.
 
-## Contact form
+## Custom domain
 
-The form has no backend. Submitting it opens the visitor's email app with the message filled in. To receive messages directly, sign up for a form service such as [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com) and change the `onSubmit` handler in `src/components/ContactForm.tsx` to POST to it.
+A domain such as `raghavkedia.dev` (about $10–15 a year from any registrar) replaces the `/Portfolio-Website/` address.
+
+1. Buy the domain.
+2. At the registrar, add DNS records pointing to GitHub Pages:
+   - Apex domain (`raghavkedia.dev`): four `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+   - `www` subdomain: a `CNAME` record to `raghavkedia05.github.io`.
+3. In the repo, open **Settings → Pages**, enter the domain under **Custom domain**, save, and tick **Enforce HTTPS** once it's offered.
+4. Set `customDomain` in `src/data/content.ts` to the domain and push. The base path switches off automatically, and SEO links, the sitemap and social previews use the new address.

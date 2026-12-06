@@ -24,6 +24,8 @@ export type CaseStudy = {
   github?: string;
   /** Screenshot in /public/projects (16:10 works best). */
   image?: { src: string; alt: string };
+  /** Slug of a post in src/data/posts.ts that tells the story of this project. */
+  writeup?: string;
   /** Used when there's no screenshot: the request path, step by step. `key` marks the critical step. */
   flow?: { label: string; detail: string; key?: boolean }[];
 };
@@ -45,13 +47,21 @@ export type Job = {
   points: string[];
 };
 
+/**
+ * Your own domain, e.g. "raghavkedia.dev". Leave empty to use the GitHub Pages address.
+ * See "Custom domain" in README.md for the DNS and GitHub settings.
+ */
+const customDomain = "";
+
 export const site = {
   /**
    * Public URL of the deployed site, used for SEO and social previews.
-   * The base path is added automatically on GitHub Pages project sites
-   * (e.g. https://raghavkedia05.github.io/Portfolio-Website).
+   * On GitHub Pages without a custom domain the base path is added automatically
+   * (https://raghavkedia05.github.io/Portfolio-Website).
    */
-  url: `https://raghavkedia05.github.io${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}`,
+  url: customDomain
+    ? `https://${customDomain}`
+    : `https://raghavkedia05.github.io${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}`,
   title: "Raghav Kedia | Backend & Data Engineer",
   description:
     "Raghav Kedia is a backend and data engineer and Data Science & Engineering student at MIT Manipal who builds systems that stay correct under real traffic.",
@@ -169,6 +179,7 @@ export const caseStudies: CaseStudy[] = [
       "At peak, the same wallet could be charged from two stalls at once. Every debit runs in an atomic transaction with a row-level lock, so concurrent payments wait their turn instead of overspending.",
     result: "1,000+ students, 500+ payments an hour at peak, zero double-spends",
     stack: ["Django REST", "PostgreSQL", "Redis", "WebSockets", "Next.js"],
+    writeup: "zero-double-spends",
     flow: [
       { label: "Scan", detail: "Student shows a single-use QR code at the stall" },
       { label: "Validate", detail: "Django REST API checks the code hasn't been used" },

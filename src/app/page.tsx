@@ -7,6 +7,7 @@ import {
   About,
   Skills,
   Projects,
+  Writing,
   Experience,
   Education,
   Contact,
@@ -46,6 +47,7 @@ export default function Home() {
         <About />
         <Skills />
         <Projects />
+        <Writing />
         <Experience />
         <Education />
         <Contact />

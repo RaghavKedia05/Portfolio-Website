@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { profile } from "@/data/content";
-import { CloseIcon, DownloadIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
+import { CloseIcon, DownloadIcon, MenuIcon } from "./Icons";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
+  { id: "writing", label: "Writing" },
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
@@ -18,14 +19,8 @@ export default function Nav() {
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
-
-  // Read the theme the inline script already applied.
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-  }, []);
 
   // Highlight the section currently in the middle of the viewport.
   useEffect(() => {
@@ -94,39 +89,6 @@ export default function Nav() {
     };
   }, [open]);
 
-  // Theme switch spreads out as a circle from the button where the browser supports View Transitions.
-  const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const next = theme === "dark" ? "light" : "dark";
-    const root = document.documentElement;
-    const apply = () => {
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem("theme", next);
-      } catch {}
-      setTheme(next);
-    };
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || typeof document.startViewTransition !== "function") {
-      apply();
-      return;
-    }
-
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = r.left + r.width / 2;
-    const y = r.top + r.height / 2;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    const transition = document.startViewTransition(() => flushSync(apply));
-    transition.ready
-      .then(() => {
-        root.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: 650, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }
-        );
-      })
-      .catch(() => {});
-  };
-
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <nav className="container nav" aria-label="Main">
@@ -165,17 +127,7 @@ export default function Nav() {
               <DownloadIcon /> Résumé
             </a>
           )}
-          <button
-            type="button"
-            className="icon-btn theme-btn"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            title="Toggle theme"
-          >
-            <span className="theme-icon" key={theme ?? "none"}>
-              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-            </span>
-          </button>
+          <ThemeToggle />
           <button
             type="button"
             className="icon-btn menu-btn"
