@@ -1,0 +1,182 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  ALL SITE CONTENT LIVES HERE.
+ *  Edit this file to update your portfolio; you don't need to
+ *  touch any component or stylesheet.
+ * ─────────────────────────────────────────────────────────────
+ */
+
+export type Link = { label: string; href: string };
+
+export type Project = {
+  title: string;
+  description: string;
+  role: string;
+  /** One measurable result. Shown highlighted on the card. */
+  impact: string;
+  stack: string[];
+  live?: string;
+  github?: string;
+};
+
+export type Job = {
+  company: string;
+  title: string;
+  dates: string;
+  location?: string;
+  points: string[];
+};
+
+export const site = {
+  /** Public URL of the deployed site, used for SEO and social previews. */
+  url: "https://raghavkedia05.github.io",
+  title: "Raghav Kedia | Backend & Data Engineer",
+  description:
+    "Raghav Kedia is a backend and data engineer and Data Science & Engineering student at MIT Manipal who builds systems that stay correct under real traffic.",
+};
+
+export const profile = {
+  name: "Raghav Kedia",
+  initials: "RK",
+  headline: "Backend & data engineer",
+  valueStatement: "I build systems that stay correct under real traffic.",
+  location: "India",
+  status: "Open to SWE, backend & data engineering roles",
+  email: "raghavkedia2205@gmail.com",
+  /** Put your photo at /public/profile.jpg and set this to "/profile.jpg". Leave empty to show initials. */
+  photo: "",
+  /** Put your resume at /public/resume.pdf and set this to "/resume.pdf". Leave empty to hide the button. */
+  resume: "",
+  bio: [
+    "I'm a B.Tech Data Science & Engineering student at MIT Manipal (class of 2027) who enjoys the unglamorous part of software: making sure money isn't spent twice, bookings don't collide and permissions hold up.",
+    "Across two internships and a handful of production projects I've built concurrency-safe backends, role-based access control, REST APIs and data pipelines, and I test what I ship.",
+  ],
+  quickFacts: [
+    { label: "Education", value: "B.Tech DSE, MIT Manipal '27" },
+    { label: "Internships", value: "2 (software + data analytics)" },
+    { label: "Focus", value: "Backends, APIs, data pipelines" },
+    { label: "Leadership", value: "PRO Head, 200+ member AI/DS club" },
+  ],
+};
+
+/** The headline numbers shown in the hero card. */
+export const highlights = [
+  { value: "1,000+", label: "students on my fest payment wallet" },
+  { value: "500+/hr", label: "peak payments, zero double-spending" },
+  { value: "63%", label: "faster Flask app (1.6s to 0.6s)" },
+  { value: "3–6 hrs", label: "of daily reporting automated at Avaada" },
+];
+
+export const socials: Link[] = [
+  { label: "GitHub", href: "https://github.com/RaghavKedia05" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/raghav-kedia-" },
+  { label: "Email", href: "mailto:raghavkedia2205@gmail.com" },
+];
+
+export const skills: { category: string; items: string[] }[] = [
+  { category: "Languages", items: ["Python", "SQL", "Java", "C++", "JavaScript", "TypeScript", "PHP"] },
+  { category: "Backend", items: ["Django REST Framework", "Flask", "FastAPI", "Node.js / Express", "CodeIgniter 4"] },
+  { category: "Frontend", items: ["React", "Next.js"] },
+  { category: "Data & ML", items: ["Spark", "HDFS", "Pandas", "NumPy", "TensorFlow", "Power BI"] },
+  { category: "Databases", items: ["PostgreSQL", "MySQL", "SQL Server", "Redis"] },
+  { category: "DevOps & Cloud", items: ["Docker", "GitHub Actions", "AWS", "Git", "Linux"] },
+];
+
+export const projects: Project[] = [
+  {
+    title: "Fest Food Coupon System",
+    description:
+      "Digital food wallet that replaced paper coupons at a college fest, with single-use QR codes and live balances over WebSockets.",
+    role: "Backend developer",
+    impact: "1,000+ students, 500+ payments/hour at peak, zero double-spending",
+    stack: ["Django REST", "PostgreSQL", "Next.js", "Redis"],
+  },
+  {
+    title: "ShareCircle",
+    description:
+      "Community lending app: list what you own, borrow what you need. Loans protected by handover codes, trust profiles and double-booking prevention.",
+    role: "Full-stack developer",
+    impact: "109 automated tests; optimistic locking stops double bookings",
+    stack: ["Flask", "PostgreSQL", "Pytest", "Render"],
+    live: "https://communtiy-resourse-sharing.onrender.com/",
+    github: "https://github.com/RaghavKedia05/Communtiy-Resourse-Sharing",
+  },
+  {
+    title: "Apex Auto",
+    description:
+      "Car dealership platform with a plain-English car finder, online reservations and an admin dashboard for inventory and orders.",
+    role: "Full-stack developer",
+    impact: "39 tests at 84.8% coverage, CI/CD with Trivy scans and load checks",
+    stack: ["React", "Node / Express", "PostgreSQL", "JWT", "Docker"],
+    live: "https://car-dealership-myax.vercel.app/",
+    github: "https://github.com/RaghavKedia05/Car-Dealership",
+  },
+  {
+    title: "Perm Portal",
+    description:
+      "Campus permission and gate verification platform with barcode checks, two-step approvals and append-only audit logs.",
+    role: "Full-stack developer",
+    impact: "RBAC across 8 roles, Docker CI/CD to AWS",
+    stack: ["Django REST", "Next.js", "PostgreSQL", "Docker", "AWS"],
+  },
+  {
+    title: "Financial News Signal Pipeline",
+    description:
+      "Predicts market direction from financial news headlines by combining FinBERT sentiment with an LSTM over price history.",
+    role: "ML engineer",
+    impact: "72% directional accuracy vs a 50% baseline",
+    stack: ["Python", "TensorFlow", "FinBERT", "LSTM"],
+  },
+  {
+    title: "SentinelURL",
+    description:
+      "Defensive URL threat analyzer: analysts submit a URL and get an explainable verdict from VirusTotal data, without the app ever visiting the URL.",
+    role: "Full-stack developer",
+    impact: "JWT + Argon2 auth, audit records, Docker and Kubernetes manifests",
+    stack: ["FastAPI", "React", "PostgreSQL", "Docker", "Kubernetes"],
+    github: "https://github.com/RaghavKedia05/Secure-Containerized-URL-Threat-Analyzer",
+  },
+];
+
+export const experience: Job[] = [
+  {
+    company: "Global InfoCloud",
+    title: "Software Development Intern",
+    dates: "May – Jul 2026",
+    points: [
+      "Built a multi-tenant SaaS HRMS (CodeIgniter 4, MySQL) that provisions a separate database for each company.",
+      "Engineered a 15-state recruitment workflow, from requisition to onboarding, enforced on the server.",
+      "Enforced RBAC across 5 roles with company-scoped queries and transactional multi-table writes.",
+    ],
+  },
+  {
+    company: "Avaada Electro",
+    title: "Data Analytics Intern",
+    dates: "Dec 2025 – Jan 2026",
+    points: [
+      "Consolidated 50,000+ production records from 5 inconsistent formats into one KPI model.",
+      "Built 7 automated Power BI dashboards for plant leadership.",
+      "Cut daily reporting from 1–2 hours for 3 people to a few minutes.",
+    ],
+  },
+];
+
+export const education = [
+  {
+    title: "B.Tech, Data Science & Engineering",
+    org: "Manipal Institute of Technology (MIT Manipal)",
+    dates: "Expected 2027",
+    detail: "Coursework includes deep learning and big data analytics.",
+  },
+];
+
+export const leadership = [
+  {
+    title: "PRO Head",
+    org: "AI/DS club, MIT Manipal",
+    detail: "Lead outreach and public relations for a 200+ member AI and data science club.",
+  },
+];
+
+/** Add certifications as { name, issuer, year, href? }. The block hides itself while this is empty. */
+export const certifications: { name: string; issuer: string; year: string; href?: string }[] = [];
