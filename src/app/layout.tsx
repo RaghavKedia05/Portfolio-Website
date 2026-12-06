@@ -8,6 +8,9 @@ const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "sw
 /** Headings, name, numbers. */
 const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 
+/** Social preview image (1200 × 630) in /public. An absolute URL avoids base-path surprises on GitHub Pages. */
+const ogImage = { url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${profile.name}, ${profile.headline}` };
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
@@ -20,8 +23,9 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     siteName: profile.name,
+    images: [ogImage],
   },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [ogImage] },
 };
 
 export const viewport: Viewport = {

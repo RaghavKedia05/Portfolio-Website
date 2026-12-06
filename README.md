@@ -30,6 +30,7 @@ npm run preview    # serves ./out at http://localhost:3000
 | Add a smaller project | Add an object to `moreProjects`; `live` and `github` are optional |
 | Add certifications | Fill the `certifications` array; the block appears automatically |
 | Change the site URL for SEO | Edit `site.url` |
+| Change the social preview image | Replace `public/og.png` (1200 × 630) |
 | Change colors | Edit the variables at the top of [`src/app/globals.css`](src/app/globals.css) (`:root` for light, `[data-theme="dark"]` for dark) |
 
 ## Project structure

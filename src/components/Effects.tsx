@@ -6,7 +6,6 @@ import { useEffect } from "react";
  * Wires up every page-level effect with plain DOM APIs (no animation library):
  *  - [data-reveal]     fade up on scroll (delay via --d)
  *  - [data-countup]    numbers count up when they come into view
- *  - [data-spotlight]  sets --mx/--my so CSS can draw a soft glow that follows the cursor
  *  - scroll progress bar, back-to-top ring, timeline line that draws as you scroll
  * Motion effects are skipped for visitors who prefer reduced motion.
  */
@@ -14,7 +13,6 @@ export default function Effects() {
   useEffect(() => {
     const root = document.documentElement;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const cleanups: Array<() => void> = [];
     const on = <K extends keyof HTMLElementEventMap>(
       el: HTMLElement | Window,
@@ -115,21 +113,6 @@ export default function Effects() {
     update();
     on(window, "scroll", onScroll, { passive: true });
     on(window, "resize", onScroll);
-
-    if (!finePointer) return () => cleanups.forEach((fn) => fn());
-
-    /* ── Cursor spotlight (colour only, so it stays on with reduced motion) ── */
-    document.querySelectorAll<HTMLElement>("[data-spotlight]").forEach((el) => {
-      on(el, "pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        el.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
-      on(el, "pointerleave", () => {
-        el.style.removeProperty("--mx");
-        el.style.removeProperty("--my");
-      });
-    });
 
     return () => cleanups.forEach((fn) => fn());
   }, []);

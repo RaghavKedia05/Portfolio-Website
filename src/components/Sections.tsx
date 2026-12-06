@@ -12,7 +12,7 @@ import {
   socials,
 } from "@/data/content";
 import type { CaseStudy, Tech } from "@/data/content";
-import ContactForm from "./ContactForm";
+import CopyEmail from "./CopyEmail";
 import { ArrowIcon, DownloadIcon, ExternalIcon, GitHubIcon, SocialIcon, SparkIcon } from "./Icons";
 
 /** Prefixes files in /public with the base path used on GitHub Pages project sites. */
@@ -137,7 +137,7 @@ export function Hero() {
         </div>
 
         <div className="hero-card-wrap" data-reveal style={vars({ "--d": "450ms" })}>
-          <aside className="hero-card card glow-card" aria-label="At a glance" data-spotlight>
+          <aside className="hero-card card" aria-label="At a glance">
             <p className="hero-card-label">
               <SparkIcon /> At a glance
             </p>
@@ -234,7 +234,7 @@ export function Skills() {
         <div className="skills-grid">
           {skills.map((group, i) => (
             <div key={group.category} data-reveal style={stagger(i)}>
-              <div className="skill-group card glow-card" data-spotlight>
+              <div className="skill-group card">
                 <h3>{group.category}</h3>
                 <ul className="logo-grid">
                   {group.items.map((t) => (
@@ -410,7 +410,7 @@ export function Experience() {
           {experience.map((job) => (
             <li key={job.company + job.dates} className="timeline-item" data-reveal>
               <div className="timeline-dot" aria-hidden="true" />
-              <div className="timeline-body card glow-card" data-spotlight>
+              <div className="timeline-body card">
                 <p className="timeline-dates">{job.dates}</p>
                 <h3>
                   {job.title} <span className="at">· {job.company}</span>
@@ -444,7 +444,7 @@ export function Education() {
         <div className="edu-grid">
           {cards.map((c, i) => (
             <div key={c.key} data-reveal style={stagger(i, 120)}>
-              <div className="card edu-card glow-card" data-spotlight>
+              <div className="card edu-card">
                 <p className="edu-kind">{c.kind}</p>
                 <h3>{c.title}</h3>
                 <p className="edu-org">{c.org}</p>
@@ -455,7 +455,7 @@ export function Education() {
           ))}
           {certifications.length > 0 && (
             <div data-reveal style={stagger(cards.length, 120)}>
-              <div className="card edu-card glow-card" data-spotlight>
+              <div className="card edu-card">
                 <p className="edu-kind">Certifications</p>
                 <ul className="cert-list">
                   {certifications.map((c) => (
@@ -483,43 +483,42 @@ export function Education() {
 }
 
 export function Contact() {
+  const links = socials.filter((s) => s.label !== "Email");
   return (
-    <section id="contact" className="section section-alt contact-section" aria-labelledby="contact-title">
-      <div className="contact-glow" aria-hidden="true" />
-      <div className="container">
+    <section id="contact" className="section section-alt" aria-labelledby="contact-title">
+      <div className="container narrow">
         <SectionHeading index="06" title="Contact" />
-        <div className="contact-grid">
-          <div className="contact-copy">
-            <h2 id="contact-title" className="section-title" data-reveal>
-              Let&apos;s build something reliable.
-            </h2>
-            <p data-reveal style={vars({ "--d": "100ms" })}>
-              I&apos;m looking for internships and entry-level roles in software, backend or data engineering. The
-              fastest way to reach me is email.
-            </p>
-            <a
-              className="contact-email"
-              href={`mailto:${profile.email}`}
-              data-reveal
-              style={vars({ "--d": "200ms" })}
-            >
+        <h2 id="contact-title" className="section-title" data-reveal>
+          Let&apos;s build something reliable.
+        </h2>
+        <p className="contact-lede" data-reveal style={vars({ "--d": "100ms" })}>
+          I&apos;m looking for internships and entry-level roles in software, backend or data engineering. Email is
+          the fastest way to reach me; I usually reply within a day.
+        </p>
+        <div className="contact-panel card" data-reveal style={vars({ "--d": "200ms" })}>
+          <p className="contact-label">Email</p>
+          <div className="contact-row">
+            <a className="contact-email" href={`mailto:${profile.email}`}>
               {profile.email}
             </a>
-            <ul className="contact-links" data-reveal style={vars({ "--d": "300ms" })}>
-              {socials
-                .filter((s) => s.label !== "Email")
-                .map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer">
-                      <SocialIcon label={s.label} size={18} /> {s.label}
-                    </a>
-                  </li>
-                ))}
-            </ul>
+            <CopyEmail email={profile.email} />
           </div>
-          <div data-reveal style={vars({ "--d": "150ms" })}>
-            <ContactForm />
-          </div>
+          <ul className="contact-links">
+            {links.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} className="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">
+                  <SocialIcon label={s.label} size={16} /> {s.label}
+                </a>
+              </li>
+            ))}
+            {profile.resume && (
+              <li>
+                <a href={asset(profile.resume)} className="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">
+                  <DownloadIcon /> Résumé
+                </a>
+              </li>
+            )}
+          </ul>
         </div>
       </div>
     </section>
