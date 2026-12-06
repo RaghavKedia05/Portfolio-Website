@@ -20,13 +20,14 @@ npm run preview    # serves ./out at http://localhost:3000
 
 ## Update the content
 
-**Everything you'd want to change is in [`src/data/content.ts`](src/data/content.ts).** That includes your name, bio, quick facts, hero stats, skills, projects, experience, education, certifications and social links. Save the file and the page updates.
+**Everything you'd want to change is in [`src/data/content.ts`](src/data/content.ts).** That includes your name, bio, hero stats, skills, projects, experience, education, certifications and social links. Save the file and the page updates.
 
 | To… | Do this |
 |---|---|
 | Add a photo | Put it at `public/profile.jpg` and set `profile.photo: "/profile.jpg"` |
 | Add a resume button | Put it at `public/resume.pdf` and set `profile.resume: "/resume.pdf"` |
-| Add a project | Add an object to the `projects` array; `live` and `github` are optional |
+| Add a flagship project | Add an object to `caseStudies` with a screenshot in `public/projects/` (`image`) or a step-by-step `flow` |
+| Add a smaller project | Add an object to `moreProjects`; `live` and `github` are optional |
 | Add certifications | Fill the `certifications` array; the block appears automatically |
 | Change the site URL for SEO | Edit `site.url` |
 | Change colors | Edit the variables at the top of [`src/app/globals.css`](src/app/globals.css) (`:root` for light, `[data-theme="dark"]` for dark) |

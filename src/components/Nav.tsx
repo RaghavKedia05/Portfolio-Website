@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { profile } from "@/data/content";
-import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
+import { CloseIcon, DownloadIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
 
 const links = [
   { id: "about", label: "About" },
@@ -155,6 +155,16 @@ export default function Nav() {
         </div>
 
         <div className="nav-actions">
+          {profile.resume && (
+            <a
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${profile.resume}`}
+              className="btn btn-ghost btn-sm nav-resume"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <DownloadIcon /> Résumé
+            </a>
+          )}
           <button
             type="button"
             className="icon-btn theme-btn"

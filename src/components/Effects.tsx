@@ -4,12 +4,10 @@ import { useEffect } from "react";
 
 /**
  * Wires up every page-level effect with plain DOM APIs (no animation library):
- *  - [data-reveal]     fade/slide/blur in on scroll (variants: up, left, scale, blur; delay via --d)
+ *  - [data-reveal]     fade up on scroll (delay via --d)
  *  - [data-countup]    numbers count up when they come into view
- *  - [data-spotlight]  sets --mx/--my so CSS can draw a glow that follows the cursor
- *  - [data-tilt]       3D tilt toward the cursor
- *  - [data-magnetic]   element leans toward the cursor
- *  - scroll progress bar, back-to-top ring, timeline line that draws as you scroll, cursor aura
+ *  - [data-spotlight]  sets --mx/--my so CSS can draw a soft glow that follows the cursor
+ *  - scroll progress bar, back-to-top ring, timeline line that draws as you scroll
  * Motion effects are skipped for visitors who prefer reduced motion.
  */
 export default function Effects() {
@@ -133,63 +131,12 @@ export default function Effects() {
       });
     });
 
-    if (reduce) return () => cleanups.forEach((fn) => fn());
-
-    /* ── 3D tilt ── */
-    document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
-      const max = Number(el.dataset.tilt || 6);
-      on(el, "pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        el.classList.add("is-tilting");
-        el.style.transform = `perspective(1000px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-4px)`;
-      });
-      on(el, "pointerleave", () => {
-        el.classList.remove("is-tilting");
-        el.style.transform = "";
-      });
-    });
-
-    /* ── Magnetic buttons ── */
-    document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
-      on(el, "pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - (r.left + r.width / 2);
-        const y = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${(x * 0.25).toFixed(1)}px, ${(y * 0.35).toFixed(1)}px)`;
-      });
-      on(el, "pointerleave", () => {
-        el.style.transform = "";
-      });
-    });
-
-    /* ── Cursor aura ── */
-    const aura = document.querySelector<HTMLElement>(".cursor-aura");
-    if (aura) {
-      let raf = 0;
-      let x = 0;
-      let y = 0;
-      on(window, "pointermove", (e) => {
-        x = e.clientX;
-        y = e.clientY;
-        aura.classList.add("is-active");
-        if (!raf)
-          raf = requestAnimationFrame(() => {
-            raf = 0;
-            aura.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-          });
-      });
-      on(document.documentElement, "pointerleave", () => aura.classList.remove("is-active"));
-    }
-
     return () => cleanups.forEach((fn) => fn());
   }, []);
 
   return (
     <>
       <div className="scroll-progress" aria-hidden="true" />
-      <div className="cursor-aura" aria-hidden="true" />
       <a href="#top" className="to-top" aria-label="Back to top">
         <svg viewBox="0 0 44 44" aria-hidden="true">
           <circle className="to-top-track" cx="22" cy="22" r="18" />

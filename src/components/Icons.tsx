@@ -87,6 +87,14 @@ export function CloseIcon({ size = 22, className }: IconProps) {
   );
 }
 
+export function DownloadIcon({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M12 4v11M7 10.5 12 15.5l5-5M5 20h14" />
+    </svg>
+  );
+}
+
 export function SparkIcon({ size = 16, className }: IconProps) {
   return (
     <svg {...base(size)} className={className}>

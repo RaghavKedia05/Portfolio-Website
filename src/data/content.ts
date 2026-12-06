@@ -8,12 +8,30 @@
 
 export type Link = { label: string; href: string };
 
-export type Project = {
+/** A flagship project, shown as a full case study with a screenshot or a flow diagram. */
+export type CaseStudy = {
+  title: string;
+  role: string;
+  summary: string;
+  problem: string;
+  built: string;
+  /** The hardest engineering problem and how you solved it. */
+  hardPart: string;
+  /** One measurable result. Shown highlighted. */
+  result: string;
+  stack: string[];
+  live?: string;
+  github?: string;
+  /** Screenshot in /public/projects (16:10 works best). */
+  image?: { src: string; alt: string };
+  /** Used when there's no screenshot: the request path, step by step. `key` marks the critical step. */
+  flow?: { label: string; detail: string; key?: boolean }[];
+};
+
+/** A smaller project, shown in the compact "More projects" list. */
+export type MiniProject = {
   title: string;
   description: string;
-  role: string;
-  /** One measurable result. Shown highlighted on the card. */
-  impact: string;
   stack: string[];
   live?: string;
   github?: string;
@@ -43,8 +61,6 @@ export const profile = {
   name: "Raghav Kedia",
   initials: "RK",
   headline: "Backend & data engineer",
-  /** Phrases the hero cycles through with a typing effect. The first should match your headline. */
-  roles: ["Backend & data engineer", "API & systems builder", "Data pipeline engineer", "Concurrency-safe by default"],
   valueStatement: "I build systems that stay correct under real traffic.",
   location: "India",
   status: "Open to SWE, backend & data engineering roles",
@@ -56,12 +72,6 @@ export const profile = {
   bio: [
     "I'm a B.Tech Data Science & Engineering student at MIT Manipal (class of 2027) who enjoys the unglamorous part of software: making sure money isn't spent twice, bookings don't collide and permissions hold up.",
     "Across two internships and a handful of production projects I've built concurrency-safe backends, role-based access control, REST APIs and data pipelines, and I test what I ship.",
-  ],
-  quickFacts: [
-    { label: "Education", value: "B.Tech DSE, MIT Manipal '27" },
-    { label: "Internships", value: "2 (software + data analytics)" },
-    { label: "Focus", value: "Backends, APIs, data pipelines" },
-    { label: "Leadership", value: "PRO Head, The Data Alchemists" },
   ],
 };
 
@@ -146,57 +156,77 @@ export const skills: { category: string; items: Tech[] }[] = [
   },
 ];
 
-export const projects: Project[] = [
+export const caseStudies: CaseStudy[] = [
   {
     title: "Fest Food Coupon System",
-    description:
-      "Digital food wallet that replaced paper coupons at a college fest, with single-use QR codes and live balances over WebSockets.",
     role: "Backend developer",
-    impact: "1,000+ students, 500+ payments/hour at peak, zero double-spending",
-    stack: ["Django REST", "PostgreSQL", "Next.js", "Redis"],
+    summary: "A digital food wallet that replaced paper coupons at a college fest.",
+    problem:
+      "Paper coupons for 1,000+ students were slow at the counter, easy to copy and impossible to reconcile at the end of the day.",
+    built:
+      "A wallet where students pay with single-use QR codes, stalls see balances update live, and organisers get exact totals.",
+    hardPart:
+      "At peak, the same wallet could be charged from two stalls at once. Every debit runs in an atomic transaction with a row-level lock, so concurrent payments wait their turn instead of overspending.",
+    result: "1,000+ students, 500+ payments an hour at peak, zero double-spends",
+    stack: ["Django REST", "PostgreSQL", "Redis", "WebSockets", "Next.js"],
+    flow: [
+      { label: "Scan", detail: "Student shows a single-use QR code at the stall" },
+      { label: "Validate", detail: "Django REST API checks the code hasn't been used" },
+      { label: "Debit", detail: "Row-level lock + atomic transaction in PostgreSQL", key: true },
+      { label: "Push", detail: "Redis + WebSockets update the live balance" },
+    ],
   },
   {
     title: "ShareCircle",
-    description:
-      "Community lending app: list what you own, borrow what you need. Loans protected by handover codes, trust profiles and double-booking prevention.",
     role: "Full-stack developer",
-    impact: "109 automated tests; optimistic locking stops double bookings",
+    summary: "A community lending app: list what you own, borrow what you need.",
+    problem:
+      "People buy things they need for a few days because there's no trusted way to borrow from neighbours.",
+    built:
+      "Search and request items, owner approval, one-time handover codes at pickup and return, and trust profiles built from ratings.",
+    hardPart:
+      "Two people requesting the same item for the same dates. Loans move through a table-driven state machine and bookings use optimistic locking, so a conflicting request fails cleanly instead of double-booking.",
+    result: "Live on Render, covered by 109 automated tests",
     stack: ["Flask", "PostgreSQL", "Pytest", "Render"],
     live: "https://communtiy-resourse-sharing.onrender.com/",
     github: "https://github.com/RaghavKedia05/Communtiy-Resourse-Sharing",
+    image: { src: "/projects/sharecircle.webp", alt: "ShareCircle browse page with search, categories and available items" },
   },
   {
     title: "Apex Auto",
-    description:
-      "Car dealership platform with a plain-English car finder, online reservations and an admin dashboard for inventory and orders.",
     role: "Full-stack developer",
-    impact: "39 tests at 84.8% coverage, CI/CD with Trivy scans and load checks",
+    summary: "A car dealership platform with a showroom, online reservations and a dealer console.",
+    problem:
+      "Buyers know what they need, not model names, and the dealer has to take reservations without selling the same car twice.",
+    built:
+      "A showroom with a plain-English car finder and side-by-side comparison, reservations with no online payment, and an admin console for inventory, orders and enquiries.",
+    hardPart:
+      "Two buyers reserving the last car at the same moment. Stock is decremented with an atomic update inside a transaction, so the second reservation is refused instead of overselling.",
+    result: "39 tests at 84.8% coverage; CI/CD with Trivy security scans and load checks",
     stack: ["React", "Node / Express", "PostgreSQL", "JWT", "Docker"],
     live: "https://car-dealership-myax.vercel.app/",
     github: "https://github.com/RaghavKedia05/Car-Dealership",
+    image: { src: "/projects/apex-auto.webp", alt: "Apex Auto home page: Find the car that fits your life" },
   },
+];
+
+export const moreProjects: MiniProject[] = [
   {
     title: "Perm Portal",
     description:
-      "Campus permission and gate verification platform with barcode checks, two-step approvals and append-only audit logs.",
-    role: "Full-stack developer",
-    impact: "RBAC across 8 roles, Docker CI/CD to AWS",
+      "Campus permission and gate verification with barcode checks, two-step approvals and append-only audit logs. RBAC across 8 roles.",
     stack: ["Django REST", "Next.js", "PostgreSQL", "Docker", "AWS"],
   },
   {
     title: "Financial News Signal Pipeline",
     description:
-      "Predicts market direction from financial news headlines by combining FinBERT sentiment with an LSTM over price history.",
-    role: "ML engineer",
-    impact: "72% directional accuracy vs a 50% baseline",
+      "Predicts market direction from news headlines with FinBERT sentiment and an LSTM over price history: 72% directional accuracy vs a 50% baseline.",
     stack: ["Python", "TensorFlow", "FinBERT", "LSTM"],
   },
   {
     title: "SentinelURL",
     description:
-      "Defensive URL threat analyzer: analysts submit a URL and get an explainable verdict from VirusTotal data, without the app ever visiting the URL.",
-    role: "Full-stack developer",
-    impact: "JWT + Argon2 auth, audit records, Docker and Kubernetes manifests",
+      "Defensive URL threat analyzer that returns an explainable verdict from VirusTotal data without ever visiting the URL. JWT + Argon2 auth and audit records.",
     stack: ["FastAPI", "React", "PostgreSQL", "Docker", "Kubernetes"],
     github: "https://github.com/RaghavKedia05/Secure-Containerized-URL-Threat-Analyzer",
   },

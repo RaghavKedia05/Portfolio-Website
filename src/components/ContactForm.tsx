@@ -43,7 +43,7 @@ export default function ContactForm() {
         <label htmlFor="cf-message">Message</label>
         <textarea id="cf-message" name="message" rows={5} required maxLength={2000} />
       </div>
-      <button type="submit" className="btn btn-primary" data-magnetic>
+      <button type="submit" className="btn btn-primary">
         Send message
       </button>
       <p className="form-status" role="status" aria-live="polite">
