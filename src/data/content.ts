@@ -200,7 +200,7 @@ export const caseStudies: CaseStudy[] = [
     result: "Live on Render, covered by 109 automated tests",
     stack: ["Flask", "PostgreSQL", "Pytest", "Render"],
     live: "https://communtiy-resourse-sharing.onrender.com/",
-    github: "https://github.com/RaghavKedia05/Communtiy-Resourse-Sharing",
+    github: "https://github.com/RaghavKedia05/ShareCircle",
     image: { src: "/projects/sharecircle.webp", alt: "ShareCircle browse page with search, categories and available items" },
   },
   {
