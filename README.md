@@ -25,8 +25,8 @@ npm run preview    # serves ./out at http://localhost:3000
 | To… | Do this |
 |---|---|
 | Add a photo | Put it at `public/profile.jpg` and set `profile.photo: "/profile.jpg"` |
-| Add a resume button | Put it at `public/resume.pdf` and set `profile.resume: "/resume.pdf"` |
-| Add a flagship project | Add an object to `caseStudies` with a screenshot in `public/projects/` (`image`) or a `diagram` |
+| Update the résumé | Replace `public/RaghavKedia_Resume.pdf`, or change `profile.resume`. Keep the phone number off this public copy |
+| Add a flagship project | Add an object to `caseStudies` (its `slug` becomes `/work/<slug>/`) with a screenshot in `public/projects/` (`image`) or a `diagram` |
 | Add a smaller project | Add an object to `moreProjects`; `live` and `github` are optional |
 | Add certifications | Fill the `certifications` array; the block appears automatically |
 | Write a post | Add an object to `posts` in `src/data/posts.ts`; its page and home-page card are generated |
@@ -42,13 +42,15 @@ src/
   app/
     layout.tsx              # <head>, fonts, SEO metadata, theme script
     page.tsx                # section order + structured data about you
+    work/[slug]/page.tsx    # one static page per case study
     writing/[slug]/page.tsx # one static page per post
     sitemap.ts, robots.ts   # generated at build time
     globals.css             # design tokens (type scale, colours) + all styles
     icon.svg                # favicon
   components/
-    Sections.tsx            # Hero, Projects, Experience, Writing, About, Contact, Footer
+    Sections.tsx            # Hero, Experience, Projects, Writing, About, Contact, Footer
     Nav.tsx                 # sticky nav, active-section highlight, mobile menu
+    SubHeader.tsx           # header for case study and post pages
     ThemeToggle.tsx         # light/dark switch
     CopyEmail.tsx           # copy-email button in Contact
     PostBody.tsx            # renders a post's blocks
@@ -59,6 +61,7 @@ src/
     posts.ts                # ← your posts
 public/
   projects/                 # project screenshots
+  RaghavKedia_Resume.pdf    # public résumé, without the phone number
   og.png                    # social preview image
 .github/workflows/deploy.yml   # GitHub Pages deployment
 ```

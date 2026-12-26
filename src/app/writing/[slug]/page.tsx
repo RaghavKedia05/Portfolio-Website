@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PostBody from "@/components/PostBody";
-import ThemeToggle from "@/components/ThemeToggle";
+import SubHeader from "@/components/SubHeader";
 import { Footer } from "@/components/Sections";
 import { ArrowIcon } from "@/components/Icons";
 import { profile, site } from "@/data/content";
@@ -58,19 +58,7 @@ export default async function PostPage({ params }: Props) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header is-scrolled">
-        <nav className="container nav" aria-label="Main">
-          <Link href="/" className="brand">
-          {profile.name}
-          </Link>
-          <div className="nav-actions">
-            <Link href="/#writing" className="btn btn-ghost btn-sm">
-              All writing
-            </Link>
-            <ThemeToggle />
-          </div>
-        </nav>
-      </header>
+      <SubHeader back={{ href: "/#writing", label: "All writing" }} />
 
       <main id="main" className="post">
         <article className="container post-wrap">

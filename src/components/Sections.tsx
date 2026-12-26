@@ -11,7 +11,7 @@ import {
   socials,
 } from "@/data/content";
 import type { CaseStudy } from "@/data/content";
-import { formatDate, readingTime, sortedPosts } from "@/data/posts";
+import { formatDate, sortedPosts } from "@/data/posts";
 import CopyEmail from "./CopyEmail";
 import PaymentRace from "./diagrams/PaymentRace";
 import { ArrowIcon, DownloadIcon, ExternalIcon, GitHubIcon, SocialIcon } from "./Icons";
@@ -21,10 +21,9 @@ const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${pat
 const isExternal = (href: string) => href.startsWith("http");
 
 export function Hero() {
-  const school = education[0];
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
-      <div className="container hero-grid">
+      <div className="container">
         <div>
           <p className="hero-role">
             {profile.name}, {profile.headline.toLowerCase()}
@@ -32,7 +31,9 @@ export function Hero() {
           <h1 id="hero-title" className="hero-title">
             {profile.valueStatement}
           </h1>
-          <p className="hero-lede">{profile.intro}</p>
+          <p className="hero-lede">
+            {profile.intro} {profile.bio[0]}
+          </p>
           <div className="hero-actions">
             <a href={`mailto:${profile.email}`} className="btn btn-primary">
               Email me
@@ -56,39 +57,13 @@ export function Hero() {
           </div>
         </div>
 
-        <dl className="hero-facts">
-          <div>
-            <dt>Experience</dt>
-            {experience.map((job) => (
-              <dd key={job.company}>
-                {job.company}
-                <span>
-                  {job.title}, {job.dates}
-                </span>
-              </dd>
-            ))}
-          </div>
-          <div>
-            <dt>Education</dt>
-            <dd>
-              MIT Manipal
-              <span>
-                {school.title}, {school.dates.toLowerCase()}
-              </span>
-            </dd>
-          </div>
-          <div>
-            <dt>Open to</dt>
-            <dd>{profile.status}</dd>
-          </div>
-        </dl>
       </div>
     </section>
   );
 }
 
 /** Tech stack as one quiet line. */
-function Stack({ items }: { items: string[] }) {
+export function Stack({ items }: { items: string[] }) {
   return (
     <p className="stack">
       <span className="visually-hidden">Built with </span>
@@ -97,10 +72,15 @@ function Stack({ items }: { items: string[] }) {
   );
 }
 
-function ProjectLinks({ p }: { p: { title: string; live?: string; github?: string; writeup?: string } }) {
-  if (!p.live && !p.github && !p.writeup) return null;
+export function ProjectLinks({ p }: { p: { title: string; live?: string; github?: string; writeup?: string; caseStudy?: string } }) {
+  if (!p.live && !p.github && !p.writeup && !p.caseStudy) return null;
   return (
     <div className="project-links">
+      {p.caseStudy && (
+        <Link href={`/work/${p.caseStudy}/`}>
+          <ArrowIcon /> Case study<span className="visually-hidden">: {p.title}</span>
+        </Link>
+      )}
       {p.writeup && (
         <Link href={`/writing/${p.writeup}/`}>
           <ArrowIcon /> Read the write-up<span className="visually-hidden"> about {p.title}</span>
@@ -121,7 +101,7 @@ function ProjectLinks({ p }: { p: { title: string; live?: string; github?: strin
 }
 
 /** A screenshot, or a diagram when there's no screenshot. */
-function CaseMedia({ p }: { p: CaseStudy }) {
+export function CaseMedia({ p, compact = false }: { p: CaseStudy; compact?: boolean }) {
   if (p.image) {
     return (
       <figure className="shot">
@@ -134,7 +114,7 @@ function CaseMedia({ p }: { p: CaseStudy }) {
     return (
       <figure className="case-diagram">
         <PaymentRace />
-        <figcaption>{p.diagram.caption}</figcaption>
+        {!compact && <figcaption>{p.diagram.caption}</figcaption>}
       </figure>
     );
   }
@@ -150,44 +130,27 @@ export function Projects() {
           Selected work
         </h2>
 
-        {caseStudies.map((p) => (
-          <article key={p.title} className="case">
-            <header className="case-head">
-              <h3 className="case-title">{p.title}</h3>
-              <p className="case-role">{p.role}</p>
-            </header>
-            <div className="case-body">
-              <p className="case-summary">{p.summary}</p>
-              <CaseMedia p={p} />
-              <dl className="case-points">
+        <ul className="rows works">
+          {caseStudies.map((p) => (
+            <li key={p.slug}>
+              <article className="work">
+                <CaseMedia p={p} compact />
                 <div>
-                  <dt>Problem</dt>
-                  <dd>{p.problem}</dd>
+                  <h3 className="work-title">
+                    <Link href={`/work/${p.slug}/`}>{p.title}</Link>
+                  </h3>
+                  <p className="work-summary">{p.summary}</p>
+                  <p className="case-result">
+                    <span className="visually-hidden">Result: </span>
+                    {p.result}
+                  </p>
+                  <Stack items={p.stack} />
+                  <ProjectLinks p={{ ...p, writeup: undefined, caseStudy: p.slug }} />
                 </div>
-                <div>
-                  <dt>What I built</dt>
-                  <dd>{p.built}</dd>
-                </div>
-                <div>
-                  <dt>Key decision</dt>
-                  <dd>{p.decision}</dd>
-                </div>
-                <div>
-                  <dt>Trade-off</dt>
-                  <dd>{p.tradeoff}</dd>
-                </div>
-              </dl>
-            </div>
-            <div className="case-meta">
-              <p className="case-result">
-                <span className="visually-hidden">Result: </span>
-                {p.result}
-              </p>
-              <Stack items={p.stack} />
-              <ProjectLinks p={p} />
-            </div>
-          </article>
-        ))}
+              </article>
+            </li>
+          ))}
+        </ul>
 
         <div className="section-row">
           <h3 className="more-title">Other projects</h3>
@@ -234,8 +197,6 @@ export function Writing() {
                 <h3>
                   <Link href={`/writing/${post.slug}/`}>{post.title}</Link>
                 </h3>
-                <p>{post.summary}</p>
-                <p className="stack">{readingTime(post)} min read</p>
               </div>
             </li>
           ))}
@@ -264,6 +225,7 @@ export function Experience() {
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
+                <Stack items={job.stack} />
               </div>
             </li>
           ))}
@@ -297,7 +259,7 @@ export function About() {
                   decoding="async"
                 />
               )}
-              {profile.bio.map((p) => (
+              {profile.bio.slice(1).map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </div>

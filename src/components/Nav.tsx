@@ -6,8 +6,8 @@ import { CloseIcon, DownloadIcon, MenuIcon } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
-  { id: "projects", label: "Work" },
   { id: "experience", label: "Experience" },
+  { id: "projects", label: "Work" },
   { id: "writing", label: "Writing" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },

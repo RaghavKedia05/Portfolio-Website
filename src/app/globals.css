@@ -307,10 +307,6 @@ img {
 .hero {
   padding: 3.5rem 0 4rem;
 }
-.hero-grid {
-  display: grid;
-  gap: 3rem;
-}
 .hero-role {
   margin: 0 0 1rem;
   font-size: var(--fs-md);
@@ -320,7 +316,7 @@ img {
   font-size: var(--fs-display);
   line-height: 1.08;
   letter-spacing: -0.03em;
-  max-width: 14ch;
+  max-width: 20ch;
   text-wrap: balance;
 }
 .hero-lede {
@@ -328,7 +324,7 @@ img {
   font-size: var(--fs-lg);
   line-height: 1.5;
   color: var(--muted);
-  max-width: 48ch;
+  max-width: 58ch;
 }
 .hero-actions {
   display: flex;
@@ -352,35 +348,9 @@ img {
 .socials a:hover {
   color: var(--primary);
 }
-.hero-facts {
-  display: grid;
-  gap: 1.5rem;
-  font-size: var(--fs-sm);
-  line-height: 1.45;
-}
-.hero-facts > div {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
-}
-.hero-facts dt {
-  margin-bottom: 0.25rem;
-  color: var(--muted);
-}
-.hero-facts dd + dd {
-  margin-top: 0.75rem;
-}
-.hero-facts span {
-  display: block;
-  color: var(--muted);
-}
 @media (min-width: 900px) {
   .hero {
-    padding: 6rem 0;
-  }
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 5rem;
-    align-items: end;
+    padding: 5.5rem 0 4rem;
   }
 }
 
@@ -485,7 +455,7 @@ img {
 .is-refused {
   color: var(--bad);
 }
-@media (max-width: 480px) {
+@container (max-width: 480px) {
   .race {
     padding: 1rem 0.75rem;
     font-size: var(--fs-xs);
@@ -582,77 +552,88 @@ h4.row-label {
   }
 }
 
-/* Projects: name and facts in the label column, the story beside it */
-.case {
+/* Work on the home page: a picture and four lines */
+.work {
   display: grid;
-  gap: 1.5rem 2rem;
-  padding: 2rem 0 4rem;
+  gap: 1.25rem 2.5rem;
+  padding: 2rem 0;
   border-top: 1px solid var(--border);
 }
-.case-head,
-.case-body,
-.case-meta {
+.work > * {
   min-width: 0;
 }
-.case-title {
+.work-title {
   font-size: var(--fs-lg);
+  margin-bottom: 0.5rem;
+}
+.work-title a {
+  color: var(--text);
+}
+.work-title a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.work-summary {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+.work + .section-row,
+.works + .section-row {
+  margin-top: 3.5rem;
+}
+@media (min-width: 760px) {
+  .work {
+    grid-template-columns: 400px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* Case study pages */
+.case-head {
+  max-width: 760px;
+  margin-bottom: 2.5rem;
+}
+.case-title {
+  margin: 0.25rem 0 1rem;
+  font-size: var(--fs-display);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 .case-role {
-  margin: 0.25rem 0 0;
+  margin: 0;
   color: var(--muted);
-  font-size: var(--fs-sm);
 }
 .case-summary {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   font-size: var(--fs-xl);
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  max-width: 36ch;
-  text-wrap: balance;
+  line-height: 1.4;
+}
+.case-diagram {
+  container-type: inline-size;
 }
 .case-diagram figcaption {
   margin-top: 0.75rem;
   color: var(--muted);
   font-size: var(--fs-xs);
 }
-.case-points {
-  display: grid;
-  gap: 1.5rem 2.5rem;
-  margin-top: 2rem;
-}
-.case-points dt {
-  margin-bottom: 0.25rem;
-  font-weight: 600;
-}
-.case-points dd {
-  color: var(--muted);
-  max-width: 56ch;
-}
 .case-result {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   font-weight: 500;
 }
-.case-meta .stack {
-  line-height: 1.6;
+.case-rows {
+  margin-top: 3rem;
 }
-@media (min-width: 640px) {
-  .case-points {
-    grid-template-columns: 1fr 1fr;
-  }
+.case-rows dt {
+  font-weight: 600;
+  color: var(--text);
 }
-@media (min-width: 900px) {
-  .case {
-    grid-template-columns: var(--label-col) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    padding: 2.5rem 0 5.5rem;
-  }
-  .case-body {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
-  .case-meta .project-links {
-    flex-direction: column;
-  }
+.case-rows dd {
+  max-width: var(--measure);
+}
+.case-next {
+  margin: 3rem 0 0;
+  color: var(--muted);
 }
 .project-links {
   display: flex;
@@ -727,6 +708,9 @@ h4.row-label {
   max-width: var(--measure);
   padding-left: 1.25rem;
   margin-bottom: 0.5rem;
+}
+.bullets {
+  margin-bottom: 0.75rem;
 }
 .bullets li {
   color: var(--muted);

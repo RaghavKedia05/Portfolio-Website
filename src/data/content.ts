@@ -8,8 +8,9 @@
 
 export type Link = { label: string; href: string };
 
-/** A flagship project, shown as a full case study with a screenshot or a diagram. */
+/** A flagship project: a short entry on the home page and a full case study at /work/<slug>/. */
 export type CaseStudy = {
+  slug: string;
   title: string;
   role: string;
   summary: string;
@@ -47,6 +48,7 @@ export type Job = {
   dates: string;
   location?: string;
   points: string[];
+  stack: string[];
 };
 
 /**
@@ -82,7 +84,7 @@ export const profile = {
   /** Put your photo at /public/profile.jpg and set this to "/profile.jpg". Leave empty to hide it. */
   photo: "",
   /** Put your resume at /public/resume.pdf and set this to "/resume.pdf". Leave empty to hide the button. */
-  resume: "",
+  resume: "/RaghavKedia_Resume.pdf",
   bio: [
     "I'm a B.Tech Data Science & Engineering student at MIT Manipal, class of 2027.",
     "Across two internships and a handful of production projects I've built concurrency-safe backends, role-based access control, REST APIs and data pipelines, and I test what I ship.",
@@ -112,6 +114,7 @@ export const skills: { category: string; items: string[] }[] = [
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "fest-food",
     title: "Fest Food Coupon System",
     role: "Backend developer",
     summary: "A digital food wallet that replaced paper coupons at a college fest.",
@@ -132,6 +135,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
+    slug: "sharecircle",
     title: "ShareCircle",
     role: "Full-stack developer",
     summary: "A community lending app: list what you own, borrow what you need.",
@@ -151,6 +155,7 @@ export const caseStudies: CaseStudy[] = [
     image: { src: "/projects/sharecircle.webp", alt: "ShareCircle browse page with search, categories and available items" },
   },
   {
+    slug: "apex-auto",
     title: "Apex Auto",
     role: "Full-stack developer",
     summary: "A car dealership platform with a showroom, online reservations and a dealer console.",
@@ -175,19 +180,19 @@ export const moreProjects: MiniProject[] = [
   {
     title: "Perm Portal",
     description:
-      "Campus permission and gate verification with barcode checks, two-step approvals and append-only audit logs. RBAC across 8 roles.",
+      "Campus permissions and gate checks for 8 roles, with two-step approvals and append-only audit logs.",
     stack: ["Django REST", "Next.js", "PostgreSQL", "Docker", "AWS"],
   },
   {
     title: "Financial News Signal Pipeline",
     description:
-      "Predicts market direction from news headlines with FinBERT sentiment and an LSTM over price history: 72% directional accuracy vs a 50% baseline.",
+      "Predicts market direction from news headlines: 72% directional accuracy vs a 50% baseline.",
     stack: ["Python", "TensorFlow", "FinBERT", "LSTM"],
   },
   {
     title: "SentinelURL",
     description:
-      "Defensive URL threat analyzer that returns an explainable verdict from VirusTotal data without ever visiting the URL. JWT + Argon2 auth and audit records.",
+      "Explains whether a URL is dangerous using VirusTotal data, without ever visiting it.",
     stack: ["FastAPI", "React", "PostgreSQL", "Docker", "Kubernetes"],
     github: "https://github.com/RaghavKedia05/Secure-Containerized-URL-Threat-Analyzer",
   },
@@ -203,6 +208,7 @@ export const experience: Job[] = [
       "Engineered a 15-state recruitment workflow, from requisition to onboarding, enforced on the server.",
       "Enforced RBAC across 5 roles with company-scoped queries and transactional multi-table writes.",
     ],
+    stack: ["CodeIgniter 4", "MySQL"],
   },
   {
     company: "Avaada Electro",
@@ -213,6 +219,7 @@ export const experience: Job[] = [
       "Built 7 automated Power BI dashboards for plant leadership.",
       "Cut daily reporting from 1–2 hours for 3 people to a few minutes.",
     ],
+    stack: ["Power BI"],
   },
 ];
 

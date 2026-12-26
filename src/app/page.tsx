@@ -1,6 +1,6 @@
 import Nav from "@/components/Nav";
 import { education, profile, site, skills, socials } from "@/data/content";
-import { Hero, Projects, Experience, Writing, About, Contact, Footer } from "@/components/Sections";
+import { Hero, Experience, Projects, Writing, About, Contact, Footer } from "@/components/Sections";
 
 /** Structured data so search engines understand the page is about you. */
 const personJsonLd = {
@@ -31,8 +31,8 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <Projects />
         <Experience />
+        <Projects />
         <Writing />
         <About />
         <Contact />
