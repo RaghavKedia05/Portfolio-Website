@@ -6,12 +6,10 @@ import { CloseIcon, DownloadIcon, MenuIcon } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "writing", label: "Writing" },
+  { id: "projects", label: "Work" },
   { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
+  { id: "writing", label: "Writing" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -67,10 +65,7 @@ export default function Nav() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <nav className="container nav" aria-label="Main">
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-mark" aria-hidden="true">
-            {profile.initials}
-          </span>
-          <span className="brand-name">{profile.name}</span>
+          {profile.name}
         </a>
 
           <ul id="nav-menu" className={`nav-links${open ? " is-open" : ""}`}>

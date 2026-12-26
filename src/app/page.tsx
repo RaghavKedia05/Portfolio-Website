@@ -1,16 +1,6 @@
 import Nav from "@/components/Nav";
 import { education, profile, site, skills, socials } from "@/data/content";
-import {
-  Hero,
-  About,
-  Skills,
-  Projects,
-  Writing,
-  Experience,
-  Education,
-  Contact,
-  Footer,
-} from "@/components/Sections";
+import { Hero, Projects, Experience, Writing, About, Contact, Footer } from "@/components/Sections";
 
 /** Structured data so search engines understand the page is about you. */
 const personJsonLd = {
@@ -24,7 +14,7 @@ const personJsonLd = {
   ...(profile.photo ? { image: `${site.url}${profile.photo}` } : {}),
   address: { "@type": "PostalAddress", addressCountry: "IN" },
   alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.org })),
-  knowsAbout: skills.flatMap((g) => g.items.map((t) => t.name)),
+  knowsAbout: skills.flatMap((g) => g.items),
   sameAs: socials.filter((s) => s.href.startsWith("http")).map((s) => s.href),
 };
 
@@ -41,12 +31,10 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <About />
-        <Skills />
         <Projects />
-        <Writing />
         <Experience />
-        <Education />
+        <Writing />
+        <About />
         <Contact />
       </main>
       <Footer />

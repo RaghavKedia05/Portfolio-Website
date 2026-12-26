@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Manrope } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { profile, site } from "@/data/content";
 import "./globals.css";
 
-/** Body text. */
-const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-/** Headings, name, numbers. */
-const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+/** One family for everything; the mono is for diagrams and code. latin-ext carries the ₹ sign. */
+const sans = IBM_Plex_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap", preload: false });
 
 /** Social preview image (1200 × 630) in /public. An absolute URL avoids base-path surprises on GitHub Pages. */
 const ogImage = { url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${profile.name}, ${profile.headline}` };
@@ -30,8 +29,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F9FB" },
-    { media: "(prefers-color-scheme: dark)", color: "#111317" },
+    { media: "(prefers-color-scheme: light)", color: "#FCFCFD" },
+    { media: "(prefers-color-scheme: dark)", color: "#101216" },
   ],
 };
 
@@ -40,7 +39,7 @@ const themeScript = `(function(){try{var d=document.documentElement;var t=localS
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${heading.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

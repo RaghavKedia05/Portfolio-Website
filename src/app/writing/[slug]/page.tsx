@@ -61,10 +61,7 @@ export default async function PostPage({ params }: Props) {
       <header className="site-header is-scrolled">
         <nav className="container nav" aria-label="Main">
           <Link href="/" className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              {profile.initials}
-            </span>
-            <span className="brand-name">{profile.name}</span>
+          {profile.name}
           </Link>
           <div className="nav-actions">
             <Link href="/#writing" className="btn btn-ghost btn-sm">

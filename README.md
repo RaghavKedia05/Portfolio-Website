@@ -20,13 +20,13 @@ npm run preview    # serves ./out at http://localhost:3000
 
 ## Update the content
 
-**Everything you'd want to change is in [`src/data/content.ts`](src/data/content.ts).** That includes your name, bio, hero stats, skills, projects, experience, education, certifications and social links. Blog posts live in [`src/data/posts.ts`](src/data/posts.ts). Save a file and the page updates.
+**Everything you'd want to change is in [`src/data/content.ts`](src/data/content.ts).** That includes your name, bio, skills, projects, experience, education, certifications and social links. Blog posts live in [`src/data/posts.ts`](src/data/posts.ts). Save a file and the page updates.
 
 | To… | Do this |
 |---|---|
 | Add a photo | Put it at `public/profile.jpg` and set `profile.photo: "/profile.jpg"` |
 | Add a resume button | Put it at `public/resume.pdf` and set `profile.resume: "/resume.pdf"` |
-| Add a flagship project | Add an object to `caseStudies` with a screenshot in `public/projects/` (`image`) or a step-by-step `flow` |
+| Add a flagship project | Add an object to `caseStudies` with a screenshot in `public/projects/` (`image`) or a `diagram` |
 | Add a smaller project | Add an object to `moreProjects`; `live` and `github` are optional |
 | Add certifications | Fill the `certifications` array; the block appears automatically |
 | Write a post | Add an object to `posts` in `src/data/posts.ts`; its page and home-page card are generated |
@@ -47,18 +47,17 @@ src/
     globals.css             # design tokens (type scale, colours) + all styles
     icon.svg                # favicon
   components/
-    Sections.tsx            # Hero, About, Skills, Projects, Writing, Experience, Education, Contact, Footer
+    Sections.tsx            # Hero, Projects, Experience, Writing, About, Contact, Footer
     Nav.tsx                 # sticky nav, active-section highlight, mobile menu
     ThemeToggle.tsx         # light/dark switch
     CopyEmail.tsx           # copy-email button in Contact
     PostBody.tsx            # renders a post's blocks
-    diagrams/               # payment race (hero) and the architecture diagram used in a post
+    diagrams/               # payment race (Fest Food case study) and the architecture diagram used in a post
     Icons.tsx               # inline SVG icons
   data/
     content.ts              # ← all your content
     posts.ts                # ← your posts
 public/
-  logos/                    # tech logos (Devicon, MIT)
   projects/                 # project screenshots
   og.png                    # social preview image
 .github/workflows/deploy.yml   # GitHub Pages deployment

@@ -8,26 +8,28 @@
 
 export type Link = { label: string; href: string };
 
-/** A flagship project, shown as a full case study with a screenshot or a flow diagram. */
+/** A flagship project, shown as a full case study with a screenshot or a diagram. */
 export type CaseStudy = {
   title: string;
   role: string;
   summary: string;
   problem: string;
   built: string;
-  /** The hardest engineering problem and how you solved it. */
-  hardPart: string;
-  /** One measurable result. Shown highlighted. */
+  /** The engineering decision that mattered most. */
+  decision: string;
+  /** What that decision costs, or when it would be the wrong one. */
+  tradeoff: string;
+  /** One measurable result. */
   result: string;
   stack: string[];
   live?: string;
   github?: string;
   /** Screenshot in /public/projects (16:10 works best). */
   image?: { src: string; alt: string };
-  /** Slug of a post in src/data/posts.ts that tells the story of this project. */
+  /** Slug of a post in src/data/posts.ts that covers this project. */
   writeup?: string;
-  /** Used when there's no screenshot: the request path, step by step. `key` marks the critical step. */
-  flow?: { label: string; detail: string; key?: boolean }[];
+  /** Used when there's no screenshot: a component from src/components/diagrams, with a caption. */
+  diagram?: { name: "payment-race"; caption: string };
 };
 
 /** A smaller project, shown in the compact "More projects" list. */
@@ -72,26 +74,20 @@ export const profile = {
   initials: "RK",
   headline: "Backend & data engineer",
   valueStatement: "I build systems that stay correct under real traffic",
+  intro:
+    "I like the unglamorous part of software: making sure money isn't spent twice, bookings don't collide and permissions hold up.",
   location: "India",
-  status: "Open to SWE, backend & data engineering roles",
+  status: "Software, backend and data engineering roles",
   email: "raghavkedia2205@gmail.com",
   /** Put your photo at /public/profile.jpg and set this to "/profile.jpg". Leave empty to hide it. */
   photo: "",
   /** Put your resume at /public/resume.pdf and set this to "/resume.pdf". Leave empty to hide the button. */
   resume: "",
   bio: [
-    "I'm a B.Tech Data Science & Engineering student at MIT Manipal (class of 2027) who enjoys the unglamorous part of software: making sure money isn't spent twice, bookings don't collide and permissions hold up.",
+    "I'm a B.Tech Data Science & Engineering student at MIT Manipal, class of 2027.",
     "Across two internships and a handful of production projects I've built concurrency-safe backends, role-based access control, REST APIs and data pipelines, and I test what I ship.",
   ],
 };
-
-/** The numbers in the row under the hero: facts about you. */
-export const highlights = [
-  { value: "'27", label: "B.Tech Data Science & Engineering, MIT Manipal" },
-  { value: "2", label: "internships: software development + data analytics" },
-  { value: "7", label: "programming languages, from Python to C++" },
-  { value: "200+", label: "member club I lead PR for, The Data Alchemists" },
-];
 
 export const socials: Link[] = [
   { label: "GitHub", href: "https://github.com/RaghavKedia05" },
@@ -99,71 +95,19 @@ export const socials: Link[] = [
   { label: "Email", href: "mailto:raghavkedia2205@gmail.com" },
 ];
 
-export type Tech = {
-  name: string;
-  /** File in /public/logos (most come from the MIT-licensed Devicon set). */
-  logo: string;
-  /** Set for black or very dark logos so they're lightened in dark mode. */
-  dark?: boolean;
-};
-
-const tech = (name: string, logo: string, dark = false): Tech => ({ name, logo: `/logos/${logo}.svg`, dark });
-
-export const skills: { category: string; items: Tech[] }[] = [
-  {
-    category: "Languages",
-    items: [
-      tech("Python", "python"),
-      tech("SQL", "sql"),
-      tech("Java", "java"),
-      tech("C++", "cplusplus"),
-      tech("JavaScript", "javascript"),
-      tech("TypeScript", "typescript"),
-      tech("PHP", "php"),
-    ],
-  },
+export const skills: { category: string; items: string[] }[] = [
+  { category: "Languages", items: ["Python", "SQL", "Java", "C++", "JavaScript", "TypeScript", "PHP"] },
   {
     category: "Backend",
-    items: [
-      tech("Django REST Framework", "django", true),
-      tech("Flask", "flask", true),
-      tech("FastAPI", "fastapi"),
-      tech("Node.js", "nodejs"),
-      tech("Express", "express", true),
-      tech("CodeIgniter 4", "codeigniter"),
-    ],
+    items: ["Django REST Framework", "Flask", "FastAPI", "Node.js", "Express", "CodeIgniter 4"],
   },
-  { category: "Frontend", items: [tech("React", "react"), tech("Next.js", "nextjs", true)] },
+  { category: "Frontend", items: ["React", "Next.js"] },
+  { category: "Databases", items: ["PostgreSQL", "MySQL", "SQL Server", "Redis"] },
   {
     category: "Data & ML",
-    items: [
-      tech("Apache Spark", "apachespark"),
-      tech("HDFS (Hadoop)", "hadoop"),
-      tech("Pandas", "pandas", true),
-      tech("NumPy", "numpy"),
-      tech("TensorFlow", "tensorflow"),
-      tech("Power BI", "powerbi"),
-    ],
+    items: ["Apache Spark", "HDFS (Hadoop)", "Pandas", "NumPy", "TensorFlow", "Power BI"],
   },
-  {
-    category: "Databases",
-    items: [
-      tech("PostgreSQL", "postgresql"),
-      tech("MySQL", "mysql", true),
-      tech("SQL Server", "microsoftsqlserver"),
-      tech("Redis", "redis"),
-    ],
-  },
-  {
-    category: "DevOps & Cloud",
-    items: [
-      tech("Docker", "docker"),
-      tech("GitHub Actions", "githubactions"),
-      tech("AWS", "amazonwebservices", true),
-      tech("Git", "git"),
-      tech("Linux", "linux", true),
-    ],
-  },
+  { category: "Infrastructure", items: ["Docker", "GitHub Actions", "AWS", "Git", "Linux"] },
 ];
 
 export const caseStudies: CaseStudy[] = [
@@ -175,17 +119,17 @@ export const caseStudies: CaseStudy[] = [
       "Paper coupons for 1,000+ students were slow at the counter, easy to copy and impossible to reconcile at the end of the day.",
     built:
       "A wallet where students pay with single-use QR codes, stalls see balances update live, and organisers get exact totals.",
-    hardPart:
-      "At peak, the same wallet could be charged from two stalls at once. Every debit runs in an atomic transaction with a row-level lock, so concurrent payments wait their turn instead of overspending.",
+    decision:
+      "At peak, two stalls could charge one wallet at the same moment. Every debit takes a row-level lock inside a single transaction, so the second payment waits, reads the new balance and is refused if it can't be covered.",
+    tradeoff:
+      "Waiting payments hold a database connection, so the locked section only checks, writes and commits. The live balance update is sent after the commit.",
     result: "1,000+ students, 500+ payments an hour at peak, zero double-spends",
     stack: ["Django REST", "PostgreSQL", "Redis", "WebSockets", "Next.js"],
     writeup: "zero-double-spends",
-    flow: [
-      { label: "Scan", detail: "Student shows a single-use QR code at the stall" },
-      { label: "Validate", detail: "Django REST API checks the code hasn't been used" },
-      { label: "Debit", detail: "Row-level lock + atomic transaction in PostgreSQL", key: true },
-      { label: "Push", detail: "Redis + WebSockets update the live balance" },
-    ],
+    diagram: {
+      name: "payment-race",
+      caption: "Two stalls charge one student at the same moment. Time runs downwards; a filled block is a held lock.",
+    },
   },
   {
     title: "ShareCircle",
@@ -195,12 +139,15 @@ export const caseStudies: CaseStudy[] = [
       "People buy things they need for a few days because there's no trusted way to borrow from neighbours.",
     built:
       "Search and request items, owner approval, a 4-digit handover code at pickup, and trust profiles built from ratings.",
-    hardPart:
-      "Two people requesting the same item for the same dates. Approving a loan checks for overlapping bookings and declines the clashes, and a status change only succeeds if the loan is still in the expected state.",
+    decision:
+      "Conflicts are rare here, so nothing is locked. A status change only succeeds if the loan is still in the expected state, and approving a loan declines any request that overlaps its dates.",
+    tradeoff:
+      "Someone can lose the race after they click, so the interface has to explain what happened instead of silently retrying.",
     result: "Live on Render, covered by 109 automated tests",
     stack: ["Flask", "PostgreSQL", "Pytest", "Render"],
     live: "https://communtiy-resourse-sharing.onrender.com/",
     github: "https://github.com/RaghavKedia05/ShareCircle",
+    writeup: "three-ways-to-stop-overselling",
     image: { src: "/projects/sharecircle.webp", alt: "ShareCircle browse page with search, categories and available items" },
   },
   {
@@ -211,12 +158,15 @@ export const caseStudies: CaseStudy[] = [
       "Buyers know what they need, not model names, and the dealer has to take reservations without selling the same car twice.",
     built:
       "A showroom with a plain-English car finder and side-by-side comparison, reservations with no online payment, and an admin console for inventory, orders and enquiries.",
-    hardPart:
-      "Two buyers reserving the last car at the same moment. Stock is decremented with an atomic update inside a transaction, so the second reservation is refused instead of overselling.",
+    decision:
+      "Two buyers can reserve the last car at once. Stock goes down with one conditional update inside the reservation's transaction, so the second buyer is refused instead of oversold.",
+    tradeoff:
+      "The simplest way to do it, with nothing to lock or retry, but it only works while the whole rule fits in one row's WHERE clause.",
     result: "39 tests at 84.8% coverage; CI/CD with Trivy security scans and load checks",
     stack: ["React", "Node / Express", "PostgreSQL", "JWT", "Docker"],
     live: "https://car-dealership-myax.vercel.app/",
     github: "https://github.com/RaghavKedia05/Car-Dealership",
+    writeup: "three-ways-to-stop-overselling",
     image: { src: "/projects/apex-auto.webp", alt: "Apex Auto home page: Find the car that fits your life" },
   },
 ];
