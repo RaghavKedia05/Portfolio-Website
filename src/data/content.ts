@@ -71,11 +71,11 @@ export const profile = {
   name: "Raghav Kedia",
   initials: "RK",
   headline: "Backend & data engineer",
-  valueStatement: "I build systems that stay correct under real traffic.",
+  valueStatement: "I build systems that stay correct under real traffic",
   location: "India",
   status: "Open to SWE, backend & data engineering roles",
   email: "raghavkedia2205@gmail.com",
-  /** Put your photo at /public/profile.jpg and set this to "/profile.jpg". Leave empty to show initials. */
+  /** Put your photo at /public/profile.jpg and set this to "/profile.jpg". Leave empty to hide it. */
   photo: "",
   /** Put your resume at /public/resume.pdf and set this to "/resume.pdf". Leave empty to hide the button. */
   resume: "",
@@ -85,7 +85,7 @@ export const profile = {
   ],
 };
 
-/** The "At a glance" numbers in the hero card: facts about you. Digits count up on load. */
+/** The numbers in the row under the hero: facts about you. */
 export const highlights = [
   { value: "'27", label: "B.Tech Data Science & Engineering, MIT Manipal" },
   { value: "2", label: "internships: software development + data analytics" },
@@ -194,9 +194,9 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "People buy things they need for a few days because there's no trusted way to borrow from neighbours.",
     built:
-      "Search and request items, owner approval, one-time handover codes at pickup and return, and trust profiles built from ratings.",
+      "Search and request items, owner approval, a 4-digit handover code at pickup, and trust profiles built from ratings.",
     hardPart:
-      "Two people requesting the same item for the same dates. Loans move through a table-driven state machine and bookings use optimistic locking, so a conflicting request fails cleanly instead of double-booking.",
+      "Two people requesting the same item for the same dates. Approving a loan checks for overlapping bookings and declines the clashes, and a status change only succeeds if the loan is still in the expected state.",
     result: "Live on Render, covered by 109 automated tests",
     stack: ["Flask", "PostgreSQL", "Pytest", "Render"],
     live: "https://communtiy-resourse-sharing.onrender.com/",

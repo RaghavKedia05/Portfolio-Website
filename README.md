@@ -52,8 +52,7 @@ src/
     ThemeToggle.tsx         # light/dark switch
     CopyEmail.tsx           # copy-email button in Contact
     PostBody.tsx            # renders a post's blocks
-    diagrams/               # architecture diagrams used in posts
-    Effects.tsx             # fade-in on scroll, count-up, progress bar, back-to-top
+    diagrams/               # payment race (hero) and the architecture diagram used in a post
     Icons.tsx               # inline SVG icons
   data/
     content.ts              # ← all your content

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Effects from "@/components/Effects";
 import PostBody from "@/components/PostBody";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Footer } from "@/components/Sections";
@@ -86,13 +85,7 @@ export default async function PostPage({ params }: Props) {
             </p>
             <h1 className="post-title">{post.title}</h1>
             <p className="post-summary">{post.summary}</p>
-            <ul className="tags tags-sm" aria-label="Topics">
-              {post.tags.map((t) => (
-                <li key={t} className="tag">
-                  {t}
-                </li>
-              ))}
-            </ul>
+            <p className="stack">{post.tags.join(", ")}</p>
           </header>
 
           <PostBody blocks={post.body} />
@@ -120,7 +113,6 @@ export default async function PostPage({ params }: Props) {
         </article>
       </main>
       <Footer />
-      <Effects />
     </>
   );
 }

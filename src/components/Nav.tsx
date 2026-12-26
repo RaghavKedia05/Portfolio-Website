@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { profile } from "@/data/content";
 import { CloseIcon, DownloadIcon, MenuIcon } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
@@ -19,8 +19,6 @@ export default function Nav() {
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const listRef = useRef<HTMLUListElement>(null);
-  const pillRef = useRef<HTMLSpanElement>(null);
 
   // Highlight the section currently in the middle of the viewport.
   useEffect(() => {
@@ -51,30 +49,6 @@ export default function Nav() {
     };
   }, []);
 
-  // Slide the highlight pill under the active link (desktop layout).
-  const placePill = useCallback(() => {
-    const pill = pillRef.current;
-    const list = listRef.current;
-    if (!pill || !list) return;
-    const link = active ? list.querySelector<HTMLElement>(`a[href="#${active}"]`) : null;
-    if (!link) {
-      pill.style.opacity = "0";
-      return;
-    }
-    const linkBox = link.getBoundingClientRect();
-    const wrapBox = (pill.offsetParent ?? list).getBoundingClientRect();
-    pill.style.opacity = "1";
-    pill.style.width = `${linkBox.width}px`;
-    pill.style.transform = `translateX(${linkBox.left - wrapBox.left}px)`;
-  }, [active]);
-
-  useLayoutEffect(() => {
-    placePill();
-    window.addEventListener("resize", placePill);
-    document.fonts?.ready.then(placePill);
-    return () => window.removeEventListener("resize", placePill);
-  }, [placePill]);
-
   // Close the mobile menu with Escape or when the viewport grows past the breakpoint.
   useEffect(() => {
     if (!open) return;
@@ -99,8 +73,7 @@ export default function Nav() {
           <span className="brand-name">{profile.name}</span>
         </a>
 
-        <div className="nav-links-wrap">
-          <ul id="nav-menu" ref={listRef} className={`nav-links${open ? " is-open" : ""}`}>
+          <ul id="nav-menu" className={`nav-links${open ? " is-open" : ""}`}>
             {links.map((l) => (
               <li key={l.id}>
                 <a
@@ -113,8 +86,6 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <span ref={pillRef} className="nav-pill" aria-hidden="true" />
-        </div>
 
         <div className="nav-actions">
           {profile.resume && (

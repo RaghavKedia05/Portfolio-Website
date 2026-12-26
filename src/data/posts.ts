@@ -146,15 +146,15 @@ def pay(code: str, stall, amount: int):
       { type: "h2", text: "2. Optimistic: detect the conflict at write time (ShareCircle)" },
       {
         type: "p",
-        text: "Don't lock on read. Each row carries a version number, and the write only succeeds if the version hasn't changed since you read it. If it has, someone else got there first and the request fails cleanly.",
+        text: "Don't lock on read. Every write names the status it expects the loan to be in, and only succeeds if the loan is still there. If it isn't, someone else got there first and the request fails cleanly.",
       },
       {
         type: "code",
         lang: "sql",
         caption: "Simplified",
-        code: `UPDATE bookings
-SET    status = 'approved', version = version + 1
-WHERE  id = :id AND version = :version_read;
+        code: `UPDATE borrow_requests
+SET    status = 'APPROVED'
+WHERE  id = :id AND status = 'PENDING';
 -- 0 rows updated → someone changed it first: tell the user, don't overwrite`,
       },
       {
@@ -167,7 +167,7 @@ WHERE  id = :id AND version = :version_read;
       },
       {
         type: "p",
-        text: "ShareCircle pairs this with a table-driven state machine: every loan status and every allowed transition is listed in one place, so an approved loan can't jump straight to returned, and a conflicting request can't sneak through a transition it isn't allowed to make.",
+        text: "That guards a single loan. Two different requests for the same dates are caught by an overlap check when the owner approves, which also declines the clashing ones. ShareCircle pairs both with a table-driven state machine: every loan status and every allowed transition is listed in one place, so an approved loan can't jump straight to returned, and a conflicting request can't sneak through a transition it isn't allowed to make.",
       },
       { type: "h2", text: "3. Atomic conditional update (Apex Auto)" },
       {
@@ -178,16 +178,15 @@ WHERE  id = :id AND version = :version_read;
         type: "code",
         lang: "sql",
         caption: "Simplified: inside the same transaction that creates the reservation",
-        code: `UPDATE cars
-SET    stock = stock - 1
-WHERE  id = $1 AND stock > 0
-RETURNING stock;
--- no row returned → sold out: roll back and refuse the reservation`,
+        code: `UPDATE vehicles
+SET    quantity = quantity - 1
+WHERE  id = $1 AND quantity > 0;
+-- 0 rows updated → sold out: roll back and refuse the reservation`,
       },
       {
         type: "list",
         items: [
-          "The simplest of the three: one round trip, no explicit lock, no version column.",
+          "The simplest of the three: one round trip, no explicit lock, nothing to read first.",
           "Only works when the rule can be written as a `WHERE` clause on a single row.",
         ],
       },

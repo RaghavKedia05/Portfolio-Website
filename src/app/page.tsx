@@ -1,9 +1,7 @@
 import Nav from "@/components/Nav";
-import Effects from "@/components/Effects";
 import { education, profile, site, skills, socials } from "@/data/content";
 import {
   Hero,
-  TechMarquee,
   About,
   Skills,
   Projects,
@@ -43,7 +41,6 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <TechMarquee />
         <About />
         <Skills />
         <Projects />
@@ -53,7 +50,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <Effects />
     </>
   );
 }
